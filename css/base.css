@@ -39,9 +39,9 @@ input { font: inherit; color: inherit; }
   40%, 60% { transform: translateX(7px); }
 }
 
-#dots { display: flex; gap: 8px; justify-content: center; }
-#dots button { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .3; transition: all .3s; }
-#dots button.active { opacity: 1; width: 22px; border-radius: 4px; }
+#dots { display: flex; gap: 4px; justify-content: center; }
+#dots button { width: 5px; height: 5px; flex: none; border-radius: 50%; background: currentColor; opacity: .3; transition: all .3s; }
+#dots button.active { opacity: 1; width: 14px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
