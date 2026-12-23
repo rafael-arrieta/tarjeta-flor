@@ -1,6 +1,5 @@
 {
   "titulo": "Feliz Navidad, Flor!",
-  "firma": "Con todo mi amor",
   "notas": [
     "Gracias por compartir conmigo tantos momentos bonitos, siempre que estemos juntos la vida es más hermosa.",
     "Dormir con vos es siempre hermoso, amo que me abraces aunque haga un calor insoportable, siempre me saca una sonrisa despertarme acalambrado porque estuviste encima mío, y por sobre todo despertarme y encontrarte me hace tan feliz que no existen palabras que lo expliquen.",
@@ -11,5 +10,10 @@
     "Y me importa mucho que esos pesares se despejen y conviertan en algo mejor, por eso siempre te digo que \"cambiaste mí vida como un rayo para siempre para lo que fue y será\".",
     "Gracias a vos y a tu familia por cuidar de Sachiko, la extraño una banda y espero que pronto esté bien.",
     "Este año nos estamos conociendo y cada día te adoro más."
-  ]
+  ],
+  "final": {
+    "texto": "Te amo mucho",
+    "despedida": "Siempre tuyo",
+    "firma": "Rafa"
+  }
 }

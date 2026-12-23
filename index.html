@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=9">
+<link rel="stylesheet" href="css/base.css?v=20">
 <style>
   :root { --gold: #f3d9a4; --ink: #eef2ff; }
   body { font-family: "Cormorant Garamond", serif; color: var(--ink); background: #0d1030; }
@@ -26,7 +26,7 @@
   /* Luna: la misma de la foto del 11, mismo tamaño (~147px) y posición, fundida en el cielo */
   .moon {
     position: fixed; left: 51%; top: 18.5%; width: 280px; height: 280px; margin: -140px 0 0 -140px;
-    background: url("assets/luna-llena.jpg?v=9") -557.7px -49.8px / 1368px auto no-repeat;
+    background: url("assets/luna-llena.jpg?v=20") -557.7px -49.8px / 1368px auto no-repeat;
     -webkit-mask: radial-gradient(closest-side, #000 56%, transparent 100%); mask: radial-gradient(closest-side, #000 56%, transparent 100%);
     animation: drift 40s ease-in-out infinite alternate; transition: filter 1.5s;
   }
@@ -50,12 +50,14 @@
     box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
   }
   h1 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 3.1rem; line-height: 1.08; color: var(--gold); text-shadow: 0 0 24px rgba(243,217,164,.45), 0 2px 10px rgba(0,0,0,.5); }
-  .sub { font-style: italic; opacity: .8; margin: 6px 0 22px; font-size: 1.1rem; text-wrap: balance; }
+  .sub { font-style: italic; opacity: .8; margin: 12px 0 28px; font-size: 1.1rem; text-wrap: balance; }
+  /* Login con más aire adentro */
+  #loginForm { padding: 42px 32px 36px; }
   .field input { padding: 15px 18px; border-radius: 16px; font-size: 1.05rem; letter-spacing: .04em; background: rgba(4,8,25,.55); border: 1px solid rgba(243,217,164,.3); }
   .field input::placeholder { color: rgba(238,242,255,.5); }
   .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(243,217,164,.12); }
   #toggle { color: rgba(243,217,164,.85); }
-  #error { margin: 10px 0 6px; color: #ffc9c9; }
+  #error { margin: 12px 0 10px; color: #ffc9c9; }
   .btn { width: 100%; padding: 15px; border-radius: 16px; font-size: 1.1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #1a1430;
     background: linear-gradient(135deg, #fbe9c1, #e3bf78); box-shadow: 0 10px 30px rgba(227,191,120,.35); }
   body.unlocked #login .glass { animation: rise .8s ease forwards; }
@@ -68,6 +70,22 @@
   #noteText { font-size: 1.32rem; line-height: 1.5; font-style: italic; font-weight: 500; text-wrap: pretty; }
   #firma { font-family: "Pinyon Script", cursive; color: var(--gold); font-size: 2rem; margin-top: 14px; }
   #firma:empty { display: none; }
+  /* Tarjeta final: tres elementos con el mismo espacio entre sí y aire parejo arriba y abajo */
+  #note.final { padding: 52px 30px 50px; }
+  #note.final .num, #note.final #noteText, #note.final #firma { display: none; }
+  #final { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  #final p { margin: 0; }
+  .teamo, .despedida { font-style: italic; font-weight: 500; color: #fff; letter-spacing: .01em; line-height: 1.15;
+    text-shadow: 0 0 18px rgba(255,255,255,.2), 0 2px 10px rgba(0,0,0,.5); }
+  .teamo { font-size: 2rem; white-space: nowrap; }
+  .despedida { font-size: 2rem; }
+  .corazon { display: inline-block; width: .8em; height: .72em; vertical-align: -.04em; margin-left: .06em;
+    filter: drop-shadow(0 0 8px rgba(255,40,70,.5)); }
+  .firma-final { font-family: "Pinyon Script", cursive; color: var(--gold); font-size: 2.9rem; line-height: 1;
+    padding-bottom: .12em; text-shadow: 0 0 20px rgba(243,217,164,.4); }
+  #note.final.enter #final > * { animation: fadeIn 1s ease both; }
+  #note.final.enter .despedida { animation-delay: .45s; }
+  #note.final.enter .firma-final { animation-delay: .9s; }
   #note.enter { animation: fadeIn .9s ease both; }
   #note.enter.dir-prev { animation-name: fadeInBack; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
@@ -89,7 +107,9 @@
     .nav button.arrow { width: 54px; height: 54px; }
     .nav button.arrow svg { width: 24px; height: 24px; }
     h1 { font-size: 2.6rem; }
-    .sub { margin-bottom: 16px; }
+    .sub { margin: 8px 0 20px; }
+    #loginForm { padding: 30px 26px 26px; }
+    #error { margin: 8px 0 6px; }
   }
 </style>
 </head>
@@ -105,7 +125,7 @@
   <main class="screen" id="login">
     <form class="glass" id="loginForm" autocomplete="off">
       <h1 data-titulo>Feliz Navidad, Flor!</h1>
-      <p class="sub">Dejé un papelito escondido en tu billetera con la contraseña</p>
+      <p class="sub">Dejé un papelito escondido en tu<br>billetera con la contraseña</p>
       <div class="field">
         <input id="pass" type="password" placeholder="Contraseña" aria-label="Contraseña">
         <button type="button" id="toggle" aria-label="Mostrar contraseña"></button>
@@ -120,6 +140,12 @@
       <div class="num">❄ <span id="counter"></span> ❄</div>
       <p id="noteText"></p>
       <p id="firma"></p>
+      <div id="final" hidden>
+        <p class="teamo"><span data-final="texto"></span>&nbsp;<svg class="corazon" viewBox="0 0 32 29" aria-label="corazón" role="img"><defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b4f"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs>
+            <path fill="url(#gc)" d="M16 28.5 13.7 26.4C5.6 19 .3 14.2.3 8.3.3 3.5 4 0 8.7 0c2.7 0 5.3 1.3 7.3 3.3C18 1.3 20.6 0 23.3 0 28 0 31.7 3.5 31.7 8.3c0 5.9-5.3 10.7-13.4 18.1z"/></svg></p>
+        <p class="despedida" data-final="despedida"></p>
+        <p class="firma-final" data-final="firma"></p>
+      </div>
     </article>
     <div class="nav">
       <button class="arrow" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -128,8 +154,8 @@
     </div>
   </section>
 
-<script src="js/bosque.js?v=9"></script>
-<script src="js/nieve.js?v=9" data-cantidad="80"></script>
-<script src="js/tarjeta.js?v=9"></script>
+<script src="js/bosque.js?v=20"></script>
+<script src="js/nieve.js?v=20" data-cantidad="80"></script>
+<script src="js/tarjeta.js?v=20"></script>
 </body>
 </html>

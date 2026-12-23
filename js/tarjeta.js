@@ -14,11 +14,11 @@
   if (!PEDIR_PASSWORD) document.getElementById("login").hidden = true;
   const FALLBACK = {
     titulo: "Feliz Navidad, Flor!",
-    firma: "Con todo mi amor",
     notas: [
       "Hay regalos que se envuelven en papel… y hay otros que llegan a tu vida y la cambian para siempre. Vos sos el segundo.",
       "Te amo, Flor. Hoy, mañana y en cada diciembre que nos toque."
-    ]
+    ],
+    final: { texto: "Te amo mucho", despedida: "Siempre tuyo", firma: "Rafa" }
   };
 
   const EYE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -91,29 +91,43 @@
     const dots = $("dots");
     if (!dots) return;
     dots.innerHTML = "";
-    data.notas.forEach((_, i) => {
+    paginas().forEach((_, i) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("aria-label", "Nota " + (i + 1));
+      b.setAttribute("aria-label", i < data.notas.length ? "Nota " + (i + 1) : "Final");
       b.addEventListener("click", () => render(i, i >= index ? "next" : "prev"));
       dots.appendChild(b);
     });
   }
 
+  // Las notas y, si hay, una tarjeta final (te amo / despedida / firma)
+  function paginas() { return data.final ? [...data.notas, data.final] : data.notas; }
+
   function render(i, dir) {
-    const total = data.notas.length;
-    index = Math.max(0, Math.min(total - 1, i));
+    const total = paginas().length;
+    const destino = Math.max(0, Math.min(total - 1, i));
+    // Si ya estamos en esa tarjeta (deslizar antes de la primera o después de la última,
+    // tocar el puntito de la actual), no repetir la animación: evita el parpadeo.
+    if (destino === index && $("note").dataset.index !== undefined) return;
+    index = destino;
     const note = $("note");
-    const text = data.notas[index];
+    const esFinal = !!data.final && index === data.notas.length;
+    const text = esFinal ? data.final.texto : data.notas[index];
 
     note.classList.remove("enter", "dir-next", "dir-prev");
     void note.offsetWidth;
-    $("noteText").textContent = text;
+    $("noteText").textContent = esFinal ? "" : text;
+    note.classList.toggle("final", esFinal);
+    const fin = $("final");
+    if (fin) {
+      fin.hidden = !esFinal;
+      if (esFinal) fin.querySelectorAll("[data-final]").forEach((el) => (el.textContent = data.final[el.dataset.final] || ""));
+    }
     note.dataset.index = index;
     note.classList.add("enter", "dir-" + dir);
 
     const counter = $("counter");
-    if (counter) counter.textContent = (index + 1) + " / " + total;
+    if (counter) counter.textContent = esFinal ? "❤" : (index + 1) + " / " + data.notas.length;
     $("prev").disabled = index === 0;
     $("next").disabled = index === total - 1;
     document.body.classList.toggle("last", index === total - 1);

@@ -1,6 +1,7 @@
 /*
  * Nieve con copos de 6 puntas (simetría hexagonal real), en 3 capas de profundidad.
- * Uso: <canvas id="snow"></canvas> + <script src="../shared/nieve.js" data-cantidad="90"></script>
+ * Uso: <canvas id="snow"></canvas> + <script src="js/nieve.js" data-cantidad="90"></script>
+ * Tocar fuera de la tarjeta y de la botonera acelera los copos.
  */
 (function () {
   const script = document.currentScript;
@@ -78,13 +79,28 @@
   resize(); addEventListener("resize", resize);
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // --- Ráfaga: al tocar fuera de la tarjeta y de la botonera, los copos se aceleran ---
+  // Un toque corto da una ráfaga breve; si se mantiene apretado, sigue rápido hasta soltar.
+  const ZONA_IGNORADA = ".glass, .nav, button, input, a, label";
+  const MAX = 7;
+  let boost = 1, apretado = false, rafagaHasta = 0;
+  addEventListener("pointerdown", (e) => {
+    if (e.target.closest && e.target.closest(ZONA_IGNORADA)) return;
+    apretado = true; rafagaHasta = performance.now() + 700;
+  });
+  for (const ev of ["pointerup", "pointercancel", "blur"]) addEventListener(ev, () => (apretado = false));
+  canvas.velocidad = () => boost; // para pruebas
+
   let t = 0;
   (function loop() {
+    const objetivo = apretado || performance.now() < rafagaHasta ? MAX : 1;
+    boost += (objetivo - boost) * (objetivo > boost ? .12 : .035); // sube rápido, frena suave
     t += 1;
     ctx.clearRect(0, 0, W, H);
     for (const f of flakes) {
       if (!reduce) {
-        f.y += f.vy; f.x += Math.sin(t / 60 + f.phase) * f.sway * .5; f.rot += f.vr;
+        f.y += f.vy * boost; f.x += Math.sin(t / 60 + f.phase) * f.sway * .5; f.rot += f.vr * (1 + (boost - 1) * .4);
         if (f.y > H + 40) Object.assign(f, spawn(f.layer, false));
       }
       ctx.save();
